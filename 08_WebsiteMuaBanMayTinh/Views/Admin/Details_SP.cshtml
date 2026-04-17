@@ -1,0 +1,97 @@
+﻿@model _08_WebsiteMuaBanMayTinh.Models.SANPHAM
+
+@{
+    ViewBag.Title = "Chi tiết Sản phẩm";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+
+
+    var anhDaiDien = Model.DANHSACHANHs.FirstOrDefault();
+    var tenAnh = "no-image.jpg";
+    if (anhDaiDien != null)
+    {
+        tenAnh = anhDaiDien.TENANH;
+    }
+
+    var duongDanAnh = Url.Content("~/Content/HinhAnhPhongVu/" + tenAnh);
+}
+
+<h2 class="w-100 text-center mb-4 text-primary">CHI TIẾT SẢN PHẨM</h2>
+
+<div class="container my-4">
+    <div class="card shadow-lg border-0 rounded-lg">
+
+        <div class="card-body p-4">
+
+            <div class="row">
+
+
+                <div class="col-md-5">
+                    <div class="text-center mb-3">
+                        <img src="@duongDanAnh" class="img-fluid rounded-lg shadow-sm" style="max-height: 400px; object-fit: contain; background-color: #f8f9fa;" alt="@Model.TENSP" /> 
+                    </div>
+
+
+                    @if (Model.DANHSACHANHs.Any(a => a != anhDaiDien))
+                    {
+                        <h5 class="text-muted mt-4 mb-2">Ảnh khác</h5>
+                        <div class="row">
+                            @foreach (var anhPhu in Model.DANHSACHANHs.Where(a => a != anhDaiDien).Take(4))
+                            {
+                                <div class="col-3 mb-2">
+                                    <img src="@Url.Content("~/Content/HinhAnhPhongVu/" + anhPhu.TENANH)" class="img-thumbnail w-100 rounded-sm" style="height: 80px; object-fit: cover;" alt="Ảnh phụ @Model.TENSP" />
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+
+
+                <div class="col-md-7 border-left pl-4">
+
+                    <h3 class="card-title text-success mb-4">@Model.TENSP</h3>
+
+                    <dl class="row dl-horizontal-custom">
+
+                        <dt class="col-sm-5 text-muted">Đơn vị tính:</dt>
+                        <dd class="col-sm-7">@Html.DisplayFor(model => model.DONVT)</dd>
+
+                        <dt class="col-sm-5 text-muted">Số lượng tồn:</dt>
+                        <dd class="col-sm-7">@Html.DisplayFor(model => model.SOLUONGTON)</dd>
+
+                        <dt class="col-sm-5 text-muted">Đơn giá bán:</dt>
+                        <dd class="col-sm-7"><strong class="text-danger display-5">@String.Format("{0:N0}", Model.DONGIA_SP) VNĐ</strong></dd>
+
+                        <dt class="col-sm-5 text-muted">Ngày cập nhật giá:</dt>
+                        <dd class="col-sm-7">@Html.DisplayFor(model => model.CAPNHATGIA.NGAYCN)</dd>
+
+                        <dt class="col-sm-5 text-muted">Loại sản phẩm:</dt>
+                        <dd class="col-sm-7">@Html.DisplayFor(model => model.LOAISANPHAM.TENLOAI)</dd>
+
+                        <dt class="col-sm-5 text-muted">Nhà cung cấp:</dt>
+                        <dd class="col-sm-7">@Html.DisplayFor(model => model.NHACUNGCAP.TENNCC)</dd>
+
+                        <dt class="col-sm-5 text-muted">Nhà sản xuất:</dt>
+                        <dd class="col-sm-7">@Html.DisplayFor(model => model.NHASANXUA.TENNSX)</dd>
+
+                        <dt class="col-sm-5 text-muted">Mã NCC (từ Phiếu nhập):</dt>
+                        <dd class="col-sm-7">@Html.DisplayFor(model => model.PHIEUNHAPHANG.MANCC)</dd>
+                    </dl>
+
+                    <div class="mt-4 pt-3 border-top">
+
+                        <a href="@Url.Action("Edit_SP", "Admin", new { id = Model.MASP })" class="btn btn-warning mr-2">
+                            <i class="fas fa-edit"></i> Sửa
+                        </a>
+                        <a href="/Home/QL_SanPham" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Quay lại danh sách
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+

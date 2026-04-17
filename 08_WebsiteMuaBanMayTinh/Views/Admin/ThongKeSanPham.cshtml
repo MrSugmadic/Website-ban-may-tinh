@@ -1,0 +1,103 @@
+﻿@{
+    ViewBag.Title = "Thống kê sản phẩm bán ra";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+@using _08_WebsiteMuaBanMayTinh.Models;
+
+<div class="container-fluid px-4">
+
+    <div class="d-flex justify-content-between align-items-center mt-4 mb-4">
+        <div>
+            <h1 class="mb-0">Sản Phẩm Đã Bán</h1>
+            <div class="text-muted">Tháng @ViewBag.Thang / @ViewBag.Nam</div>
+        </div>
+
+        <form class="d-flex card p-2 shadow-sm" action="@Url.Action("ThongKeSanPham", "Admin")" method="get">
+            <div class="input-group">
+                <span class="input-group-text bg-white border-0"><i class="fas fa-filter"></i></span>
+                <select name="thang" class="form-select border-0 fw-bold" style="width:auto;">
+                    @for (int i = 1; i <= 12; i++)
+                    {
+                        <option value="@i" @(ViewBag.Thang == i ? "selected" : "")>Tháng @i</option>
+                    }
+                </select>
+                <select name="nam" class="form-select border-0 fw-bold" style="width:auto;">
+                    @for (int i = 2020; i <= 2030; i++)
+                    {
+                        <option value="@i" @(ViewBag.Nam == i ? "selected" : "")>Năm @i</option>
+                    }
+                </select>
+                <button type="submit" class="btn btn-primary btn-sm ms-2">Xem</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6">
+            <div class="card bg-warning text-white h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="me-3">
+                            <div class="text-white-75 small">Tổng lượng bán ra</div>
+                            <div class="display-6 fw-bold">@ViewBag.TongSoLuongDaBan</div>
+                        </div>
+                        <i class="fas fa-box-open fa-3x opacity-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header">
+            <i class="fas fa-list me-1"></i>
+            Chi tiết từng sản phẩm
+        </div>
+        <div class="card-body">
+            <table id="datatablesSimple" class="table table-striped table-hover align-middle">
+                <thead class="table-dark text-center">
+                    <tr>
+                        <th>Ảnh</th>
+                        <th>Tên sản phẩm</th>
+                        <th>SL Bán</th>
+                        <th>Doanh thu</th>
+                        <th>Tồn kho hiện tại</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in (List<CHITIETHOADON>)ViewBag.DanhSachSP)
+                    {
+                        <tr>
+                            <td class="text-center">
+                                <img src="~/Content/HinhAnhPhongVu/@item.SANPHAM.DANHSACHANHs.FirstOrDefault().TENANH.Trim()"
+                                     style="width: 50px; height: 50px; object-fit: contain; border: 1px solid #eee; padding: 2px; border-radius: 4px;"
+                                     alt="Ảnh SP" />
+                            </td>
+                            <td>
+                                <div class="fw-bold text-primary">@item.SANPHAM.TENSP</div>
+                                <small class="text-muted">Mã: @item.MASP</small>
+                            </td>
+                            <td class="text-end text-success fw-bold">
+                                @String.Format("{0:N0}", item.HOADON.TONGTIEN_HD) đ
+                            </td>
+                            <td class="text-center">
+                                @if (item.SANPHAM.SOLUONGTON == 0)
+                                {
+                                    <span class="badge bg-danger">Hết hàng</span>
+                                }
+                                else if (item.SANPHAM.SOLUONGTON < 5)
+                                {
+                                    <span class="badge bg-warning text-dark">Sắp hết (@item.SANPHAM.SOLUONGTON)</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Còn: @item.SANPHAM.SOLUONGTON</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

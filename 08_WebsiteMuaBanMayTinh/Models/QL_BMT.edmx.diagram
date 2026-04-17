@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="7c24bf41f37847cc8c5d6405c20002fd" Name="Diagram1" ZoomLevel="74">
+        <EntityTypeShape EntityType="QL_BANMTModel.CAPNHATGIA" Width="1.5" PointX="5.25" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_BANMTModel.CHITIETHOADON" Width="1.5" PointX="8.25" PointY="8.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_BANMTModel.CHUCVU" Width="1.5" PointX="1.5" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_BANMTModel.DANHSACHANH" Width="1.5" PointX="9.75" PointY="11.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_BANMTModel.GIOHANG" Width="1.5" PointX="9.75" PointY="14.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_BANMTModel.HOADON" Width="1.5" PointX="3" PointY="8.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_BANMTModel.KHACHHANG" Width="1.5" PointX="0.75" PointY="8.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_BANMTModel.KHUYENMAI" Width="1.5" PointX="5.25" PointY="12" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_BANMTModel.LOAISANPHAM" Width="1.5" PointX="5.25" PointY="16.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_BANMTModel.MOTA" Width="1.5" PointX="9.75" PointY="17.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_BANMTModel.NHACUNGCAP" Width="1.5" PointX="5.25" PointY="18.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_BANMTModel.NHANVIEN" Width="1.5" PointX="0.75" PointY="4.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_BANMTModel.NHASANXUA" Width="1.5" PointX="5.25" PointY="21.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_BANMTModel.PHIEUNHAPHANG" Width="1.5" PointX="5.25" PointY="23.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_BANMTModel.SANPHAM" Width="1.5" PointX="7.5" PointY="12" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_BANMTModel.TAIKHOAN" Width="1.5" PointX="6" PointY="8.125" IsExpanded="true" />
+        <AssociationConnector Association="QL_BANMTModel.FK_SANPHAM_SP_CNG_CAPNHATG" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_BANMTModel.FK_CHITIETH_CHITIETHO_HOADON" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_BANMTModel.FK_CHITIETH_CHITIETHO_SANPHAM" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_BANMTModel.FK_NHANVIEN_CHUCVU_NH_CHUCVU" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_BANMTModel.FK_DANHSACH_DSA_SANPH_SANPHAM" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_BANMTModel.FK_GIOHANG_SANPHAM" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_BANMTModel.FK_GIOHANG_TAIKHOAN" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_BANMTModel.FK_HOADON_HD_KH_KHACHHAN" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_BANMTModel.FK_HOADON_NV_HD_NHANVIEN" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_BANMTModel.FK_KHUYENMA_KM_HD_HOADON" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_BANMTModel.FK_TAIKHOAN_TAIKHOAN__KHACHHAN" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_BANMTModel.FK_SANPHAM_LOAISANPH_LOAISANP" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_BANMTModel.FK_MOTA_MOTA_SANP_SANPHAM" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_BANMTModel.FK_PHIEUNHA_NCC_PNH_NHACUNGC" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_BANMTModel.FK_SANPHAM_NHACUNGCA_NHACUNGC" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_BANMTModel.FK_TAIKHOAN_TAIKHOAN__NHANVIEN" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_BANMTModel.FK_SANPHAM_NHANSANXU_NHASANXU" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_BANMTModel.FK_SANPHAM_CHITIETPH_PHIEUNHA" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_BANMTModel.CT_KHUYENMAI" ManuallyRouted="false" />
+        <AssociationConnector Association="QL_BANMTModel.NHANVIEN_PNH" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

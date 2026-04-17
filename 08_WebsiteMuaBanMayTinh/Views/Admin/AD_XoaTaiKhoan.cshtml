@@ -1,0 +1,44 @@
+﻿@model _08_WebsiteMuaBanMayTinh.Models.TAIKHOAN
+
+@{
+    ViewBag.Title = "Xóa tài khoản";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container-fluid px-4">
+    <h1 class="mt-4 text-danger"><i class="fas fa-exclamation-triangle"></i> Xác nhận xóa tài khoản</h1>
+
+    <div class="card mt-4">
+        <div class="card-body">
+            <h5>Bạn có chắc chắn muốn xóa tài khoản sau?</h5>
+            <hr />
+            <dl class="row">
+                <dt class="col-sm-3">Email</dt>
+                <dd class="col-sm-9">@Model.EMAIL_TK</dd>
+
+                <dt class="col-sm-3">Loại tài khoản</dt>
+                <dd class="col-sm-9">
+                    <span class="badge @(Model.LOAI_TAIKHOAN == "Admin" ? "bg-danger" :
+                                        Model.LOAI_TAIKHOAN == "NhanVien" ? "bg-primary" : "bg-secondary")">
+                        @Model.LOAI_TAIKHOAN
+                    </span>
+                </dd>
+
+                <dt class="col-sm-3">Mã nhân viên</dt>
+                <dd class="col-sm-9">@(Model.MANV ?? "Không có")</dd>
+            </dl>
+
+            <div class="mt-4">
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="matk" value="@Model.MATK" />
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-trash"></i> Có, xóa vĩnh viễn
+                    </button>
+                    <a href="@Url.Action("AD_QLTK")" class="btn btn-secondary">Hủy, quay lại</a>
+                }
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,10 @@
+﻿@using _08_WebsiteMuaBanMayTinh.Models;
+@model List<NHASANXUA>
+@foreach (NHASANXUA nsx in Model)
+{
+    <li class="nav-item bg-white">
+        <a class="nav-link " style="color:#000000;" title="@nsx.TENNSX" href="/Home/HTtheoNSX/?id=@nsx.MANSX">@nsx.TENNSX</a>
+    </li>
+}
+
+

@@ -1,0 +1,103 @@
+﻿@model _08_WebsiteMuaBanMayTinh.Models.SANPHAM
+
+@{
+    ViewBag.Title = "Xác nhận Xóa Sản phẩm";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+
+
+    var anhDaiDien = Model.DANHSACHANHs.FirstOrDefault();
+    var tenAnh = "no-image.jpg";
+    if (anhDaiDien != null)
+    {
+        tenAnh = anhDaiDien.TENANH;
+    }
+    var duongDanAnh = Url.Content("~/Content/HinhAnhPhongVu/" + tenAnh);
+}
+
+<div class="container my-5">
+
+    <h2 class="text-center text-danger mb-4">XÁC NHẬN XÓA SẢN PHẨM</h2>
+    @if (ViewBag.ErrorMessage != null)
+    {
+        <div class="alert alert-danger text-center">
+            <h4>@ViewBag.ErrorMessage</h4>
+        </div>
+    }
+
+    <div class="alert alert-warning text-center" role="alert">
+        <h3>Bạn có chắc chắn muốn xóa sản phẩm này không?</h3>
+        <p>Thao tác này không thể hoàn tác.</p>
+    </div>
+
+    <div class="card shadow-sm border-danger">
+
+        <div class="card-body p-4">
+            <div class="row">
+
+
+                <div class="col-md-4 text-center">
+                    <img src="@duongDanAnh" class="img-fluid rounded shadow-sm" style="max-height: 250px; object-fit: contain; background-color: #f8f9fa;" alt="@Model.TENSP" />
+                </div>
+
+
+                <div class="col-md-8">
+                    <h4 class="text-primary mb-3">Thông tin chi tiết sản phẩm: <span class="text-dark">@Model.TENSP</span></h4>
+                    <hr />
+
+                    <dl class="row dl-custom-delete">
+
+                        <dt class="col-sm-5">Mã sản phẩm:</dt>
+                        <dd class="col-sm-7">@Html.DisplayFor(model => model.MASP)</dd>
+
+                        <dt class="col-sm-5">Tên sản phẩm:</dt>
+                        <dd class="col-sm-7">@Html.DisplayFor(model => model.TENSP)</dd>
+
+                        <dt class="col-sm-5">Đơn vị tính:</dt>
+                        <dd class="col-sm-7">@Html.DisplayFor(model => model.DONVT)</dd>
+
+                        <dt class="col-sm-5">Số lượng tồn:</dt>
+                        <dd class="col-sm-7">@Html.DisplayFor(model => model.SOLUONGTON)</dd>
+
+                        <dt class="col-sm-5">Đơn giá bán:</dt>
+                        <dd class="col-sm-7"><strong class="text-danger">@String.Format("{0:N0}", Model.DONGIA_SP) VNĐ</strong></dd>
+
+                        <dt class="col-sm-5">Loại sản phẩm:</dt>
+                        <dd class="col-sm-7">@Html.DisplayFor(model => model.LOAISANPHAM.TENLOAI)</dd>
+
+                        <dt class="col-sm-5">Nhà cung cấp:</dt>
+                        <dd class="col-sm-7">@Html.DisplayFor(model => model.NHACUNGCAP.TENNCC)</dd>
+
+                        <dt class="col-sm-5">Nhà sản xuất:</dt>
+                        <dd class="col-sm-7">@Html.DisplayFor(model => model.NHASANXUA.TENNSX)</dd>
+
+                        <dt class="col-sm-5">Ngày cập nhật giá:</dt>
+                        <dd class="col-sm-7">@Html.DisplayFor(model => model.CAPNHATGIA.NGAYCN)</dd>
+
+                        <dt class="col-sm-5">Mã NCC (từ Phiếu nhập):</dt>
+                        <dd class="col-sm-7">@Html.DisplayFor(model => model.PHIEUNHAPHANG.MANCC)</dd>
+
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions mt-4 text-center">
+
+            <button type="submit" class="btn btn-danger btn-lg mr-3">
+                <i class="fas fa-trash-alt"></i> Xác nhận Xóa
+            </button>
+            <a href="/Admin/AD_QLSP" class="btn btn-secondary btn-lg">
+                <i class="fas fa-arrow-left"></i> Hủy và Quay lại danh sách
+            </a>
+        </div>
+    }
+</div>
+
+
+

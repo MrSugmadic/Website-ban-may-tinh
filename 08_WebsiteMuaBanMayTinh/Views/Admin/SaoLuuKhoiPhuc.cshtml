@@ -1,0 +1,22 @@
+﻿@{
+    ViewBag.Title = "Quản lý dữ liệu";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<div class="container" style="padding:20px;">
+    <h3>SAO LƯU VÀ KHÔI PHỤC</h3>
+
+    @if (ViewBag.Msg != null)
+    {<div class="alert alert-success">@ViewBag.Msg</div>}
+    @if (ViewBag.Err != null)
+    {<div class="alert alert-danger">@ViewBag.Err</div>}
+
+    <div style="margin-top:20px; border:1px solid #ccc; padding:30px; border-radius:10px;">
+        <form action="/Admin/ThucHienSaoLuu" method="post" style="display:inline;">
+            <button type="submit" class="btn btn-primary btn-lg">Sao Lưu</button>
+        </form>
+
+        <form action="/Admin/ThucHienKhoiPhuc" method="post" style="display:inline; margin-left:20px;">
+            <button type="submit" class="btn btn-danger btn-lg" onclick="return confirm('Cảnh báo: Dữ liệu hiện tại sẽ bị xóa để thay thế bằng bản cũ')">Khôi Phục dữ liệu</button>
+        </form>
+    </div>
+</div>

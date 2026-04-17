@@ -1,0 +1,90 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\CODE\\C#\\Do_An_LTWeb\\08_WebsiteMuaBanMayTinh\\08_WebsiteMuaBanMayTinh\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{009C9ADB-09AB-4DAB-9004-1E6B2DB39453}|08_WebsiteMuaBanMayTinh\\08_WebsiteMuaBanMayTinh.csproj|C:\\CODE\\C#\\Do_An_LTWeb\\08_WebsiteMuaBanMayTinh\\08_WebsiteMuaBanMayTinh\\08_websitemuabanmaytinh\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{009C9ADB-09AB-4DAB-9004-1E6B2DB39453}|08_WebsiteMuaBanMayTinh\\08_WebsiteMuaBanMayTinh.csproj|solutionrelative:08_websitemuabanmaytinh\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{009C9ADB-09AB-4DAB-9004-1E6B2DB39453}|08_WebsiteMuaBanMayTinh\\08_WebsiteMuaBanMayTinh.csproj|c:\\code\\c#\\do_an_ltweb\\08_websitemuabanmaytinh\\08_websitemuabanmaytinh\\08_websitemuabanmaytinh\\controllers\\giohangcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{009C9ADB-09AB-4DAB-9004-1E6B2DB39453}|08_WebsiteMuaBanMayTinh\\08_WebsiteMuaBanMayTinh.csproj|solutionrelative:08_websitemuabanmaytinh\\controllers\\giohangcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{009C9ADB-09AB-4DAB-9004-1E6B2DB39453}|08_WebsiteMuaBanMayTinh\\08_WebsiteMuaBanMayTinh.csproj|C:\\CODE\\C#\\Do_An_LTWeb\\08_WebsiteMuaBanMayTinh\\08_WebsiteMuaBanMayTinh\\08_websitemuabanmaytinh\\controllers\\taikhoancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{009C9ADB-09AB-4DAB-9004-1E6B2DB39453}|08_WebsiteMuaBanMayTinh\\08_WebsiteMuaBanMayTinh.csproj|solutionrelative:08_websitemuabanmaytinh\\controllers\\taikhoancontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{009C9ADB-09AB-4DAB-9004-1E6B2DB39453}|08_WebsiteMuaBanMayTinh\\08_WebsiteMuaBanMayTinh.csproj|C:\\CODE\\C#\\Do_An_LTWeb\\08_WebsiteMuaBanMayTinh\\08_WebsiteMuaBanMayTinh\\08_websitemuabanmaytinh\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{009C9ADB-09AB-4DAB-9004-1E6B2DB39453}|08_WebsiteMuaBanMayTinh\\08_WebsiteMuaBanMayTinh.csproj|solutionrelative:08_websitemuabanmaytinh\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\CODE\\C#\\Do_An_LTWeb\\08_WebsiteMuaBanMayTinh\\08_WebsiteMuaBanMayTinh\\08_WebsiteMuaBanMayTinh\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "08_WebsiteMuaBanMayTinh\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\CODE\\C#\\Do_An_LTWeb\\08_WebsiteMuaBanMayTinh\\08_WebsiteMuaBanMayTinh\\08_WebsiteMuaBanMayTinh\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "08_WebsiteMuaBanMayTinh\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAADAAAAAAAAAAAAAmwDsAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-22T15:05:34.132Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "TaiKhoanController.cs",
+              "DocumentMoniker": "C:\\CODE\\C#\\Do_An_LTWeb\\08_WebsiteMuaBanMayTinh\\08_WebsiteMuaBanMayTinh\\08_WebsiteMuaBanMayTinh\\Controllers\\TaiKhoanController.cs",
+              "RelativeDocumentMoniker": "08_WebsiteMuaBanMayTinh\\Controllers\\TaiKhoanController.cs",
+              "ToolTip": "C:\\CODE\\C#\\Do_An_LTWeb\\08_WebsiteMuaBanMayTinh\\08_WebsiteMuaBanMayTinh\\08_WebsiteMuaBanMayTinh\\Controllers\\TaiKhoanController.cs",
+              "RelativeToolTip": "08_WebsiteMuaBanMayTinh\\Controllers\\TaiKhoanController.cs",
+              "ViewState": "AgIAAOEAAAAAAAAAAAAiwOkAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-01T13:39:19.078Z",
+              "IsPinned": true
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "GioHangController.cs",
+              "DocumentMoniker": "C:\\CODE\\C#\\Do_An_LTWeb\\08_WebsiteMuaBanMayTinh\\08_WebsiteMuaBanMayTinh\\08_WebsiteMuaBanMayTinh\\Controllers\\GioHangController.cs",
+              "RelativeDocumentMoniker": "08_WebsiteMuaBanMayTinh\\Controllers\\GioHangController.cs",
+              "ToolTip": "C:\\CODE\\C#\\Do_An_LTWeb\\08_WebsiteMuaBanMayTinh\\08_WebsiteMuaBanMayTinh\\08_WebsiteMuaBanMayTinh\\Controllers\\GioHangController.cs",
+              "RelativeToolTip": "08_WebsiteMuaBanMayTinh\\Controllers\\GioHangController.cs",
+              "ViewState": "AgIAAAoBAAAAAAAAAAAYwBwBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-01T13:39:18.218Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "C:\\CODE\\C#\\Do_An_LTWeb\\08_WebsiteMuaBanMayTinh\\08_WebsiteMuaBanMayTinh\\08_WebsiteMuaBanMayTinh\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "08_WebsiteMuaBanMayTinh\\Controllers\\AdminController.cs",
+              "ToolTip": "C:\\CODE\\C#\\Do_An_LTWeb\\08_WebsiteMuaBanMayTinh\\08_WebsiteMuaBanMayTinh\\08_WebsiteMuaBanMayTinh\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "08_WebsiteMuaBanMayTinh\\Controllers\\AdminController.cs",
+              "ViewState": "AgIAAIEEAAAAAAAAAAAAAJEEAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-19T16:09:45.154Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

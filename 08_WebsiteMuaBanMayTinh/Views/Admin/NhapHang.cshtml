@@ -1,0 +1,157 @@
+﻿@model _08_WebsiteMuaBanMayTinh.Models.SANPHAM
+@using _08_WebsiteMuaBanMayTinh.Models
+
+@{
+    ViewBag.Title = "Quản lý Nhập Hàng";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container-fluid px-4">
+    <h1 class="mt-4">Quản lý Nhập Hàng</h1>
+    <ol class="breadcrumb mb-4">
+        <li class="breadcrumb-item"><a href="@Url.Action("TrangAdmin", "Admin")">Tổng quan</a></li>
+        <li class="breadcrumb-item active">Nhập kho</li>
+    </ol>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            <strong>Thành công!</strong> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show">
+            <strong>Lỗi!</strong> @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-xl-7">
+            <div class="card mb-4 shadow-sm">
+                <div class="card-header bg-primary text-white fw-bold">
+                    <i class="bi bi-keyboard"></i> Nhập Sản Phẩm Mới (Thủ công)
+                </div>
+                <div class="card-body">
+                    @using (Html.BeginForm("XuLyNhapThuCong", "Admin", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <h6 class="text-primary fw-bold border-bottom pb-2 mb-3">1. Thông tin cơ bản (Bảng SANPHAM)</h6>
+                        <div class="row mb-3">
+                            <div class="col-md-8">
+                                <label class="form-label fw-bold small">Tên sản phẩm</label>
+                                @Html.TextBoxFor(m => m.TENSP, new { @class = "form-control", required = "required", placeholder = "VD: Laptop Dell XPS 13" })
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold small">Đơn vị tính</label>
+                                @Html.TextBoxFor(m => m.DONVT, new { @class = "form-control", placeholder = "Cái/Bộ" })
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small">Giá bán (VNĐ)</label>
+                                @Html.TextBoxFor(m => m.DONGIA_SP, new { @class = "form-control", type = "number", required = "required" })
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold small">Số lượng tồn</label>
+                                @Html.TextBoxFor(m => m.SOLUONGTON, new { @class = "form-control", type = "number", required = "required" })
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold small">Loại SP</label>
+                                @Html.DropDownList("MALOAI", (IEnumerable<SelectListItem>)ViewBag.MaLoai, new { @class = "form-select" })
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold small">Nhà Sản Xuất</label>
+                                @Html.DropDownList("MANSX", (IEnumerable<SelectListItem>)ViewBag.MaNSX, new { @class = "form-select" })
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label fw-bold small">Nhà Cung Cấp</label>
+                                @Html.DropDownList("MANCC", (IEnumerable<SelectListItem>)ViewBag.MaNCC, new { @class = "form-select" })
+                            </div>
+                        </div>
+
+                        <h6 class="text-primary fw-bold border-bottom pb-2 mb-3 mt-4">2. Cấu hình chi tiết (Bảng MOTA)</h6>
+                        <div class="row mb-2">
+                            <div class="col-md-6 mb-2">
+                                <label class="small text-muted">CPU (Vi xử lý)</label>
+                                <input type="text" name="CPU" class="form-control form-control-sm" placeholder="VD: Intel Core i7 1360P" />
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label class="small text-muted">RAM</label>
+                                <input type="text" name="RAM" class="form-control form-control-sm" placeholder="VD: 16GB DDR5" />
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label class="small text-muted">Ổ cứng (ROM)</label>
+                                <input type="text" name="ROM" class="form-control form-control-sm" placeholder="VD: 512GB SSD" />
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label class="small text-muted">VGA (Card đồ họa)</label>
+                                <input type="text" name="VGA" class="form-control form-control-sm" placeholder="VD: Nvidia RTX 4050" />
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label class="small text-muted">Màn hình</label>
+                                <input type="text" name="MANHINH" class="form-control form-control-sm" placeholder="VD: 14 inch OLED" />
+                            </div>
+                            <div class="col-md-6 mb-2">
+                                <label class="small text-muted">Thông tin khác</label>
+                                <input type="text" name="KHAC" class="form-control form-control-sm" placeholder="VD: Vỏ nhôm, Pin 4 cell..." />
+                            </div>
+                        </div>
+
+                        <h6 class="text-primary fw-bold border-bottom pb-2 mb-3 mt-4">3. Hình ảnh (Bảng DANHSACHANH)</h6>
+                        <div class="mb-3">
+                            <input type="file" name="fileAnh" class="form-control" />
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 fw-bold py-2">
+                            <span class="fs-5">💾 Lưu Sản Phẩm</span>
+                        </button>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-5">
+            <div class="card mb-4 shadow-sm border-success">
+                <div class="card-header bg-success text-white fw-bold">
+                    <i class="bi bi-filetype-csv"></i> Nhập Hàng Loạt (File CSV)
+                </div>
+                <div class="card-body">
+                    <p class="text-muted small">
+                        Hỗ trợ nhập nhanh dữ liệu. Vui lòng chuẩn bị file Excel và lưu dưới dạng <strong>.CSV (UTF-8)</strong>.
+                    </p>
+                    <div class="alert alert-secondary p-2 font-monospace" style="font-size: 11px;">
+                        <strong>Cấu trúc cột (11 cột):</strong><br />
+                        TenSP, Gia, SoLuong, DonVi, RAM, CPU, ROM, ManHinh, VGA, Khac, TenAnh
+                        <hr class="my-1" />
+                        <strong>Ví dụ:</strong><br />
+                        Laptop Dell,20000000,10,Cai,8GB,Core i5,256GB,14 inch,Onboard,Vo nhua,dell.jpg<br />
+                        PC Gaming,15000000,5,Bo,16GB,Core i3,512GB,,GTX 1650,Led RGB,pc.png
+                    </div>
+
+                    @using (Html.BeginForm("XuLyNhapTuFile", "Admin", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Chọn file .csv</label>
+                            <input type="file" name="fileCSV" class="form-control" accept=".csv" required />
+                        </div>
+                        <button type="submit" class="btn btn-success w-100 fw-bold">
+                            📤 Tải Lên & Nhập Kho
+                        </button>
+                    }
+                </div>
+                <div class="card-footer bg-transparent small text-muted">
+                    * Lưu ý: Sản phẩm nhập từ file sẽ được gán Loại, NSX, NCC mặc định đầu tiên trong hệ thống. Hãy chỉnh sửa lại sau nếu cần.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

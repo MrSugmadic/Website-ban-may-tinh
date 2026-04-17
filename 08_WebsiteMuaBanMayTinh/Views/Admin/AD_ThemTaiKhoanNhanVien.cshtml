@@ -1,0 +1,42 @@
+﻿@model _08_WebsiteMuaBanMayTinh.Models.NHANVIEN
+@{
+    ViewBag.Title = "Quản lý Tài khoản";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<h2>Thêm nhân viên mới</h2>
+<form asp-action="AD_ThemTaiKhoanNhanVien" method="post">
+    <div class="row">
+        <div class="col-md-6">
+            <label>Tên nhân viên</label>
+            <input asp-for="TENNV" class="form-control" required />
+        </div>
+        <div class="col-md-6">
+            <label>Chức vụ</label>
+            @Html.DropDownList("MACV", null, "Chọn chức vụ", new { @class = "form-control" })
+        </div>
+    </div>
+    <div class="row mt-3">
+        <div class="col-md-6">
+            <label>Số điện thoại</label>
+            <input asp-for="SDT_NV" class="form-control" />
+        </div>
+        <div class="col-md-6">
+            <label>Địa chỉ</label>
+            <input asp-for="DIACHI_NV" class="form-control" />
+        </div>
+    </div>
+    <div class="row mt-3">
+        <div class="col-md-6">
+            <label>Email đăng nhập</label>
+            <input type="email" name="email" class="form-control" required />
+        </div>
+        <div class="col-md-6">
+            <label>Mật khẩu</label>
+            <input type="password" name="matkhau" class="form-control" required />
+        </div>
+    </div>
+    <div class="mt-4">
+        <button type="submit" class="btn btn-primary">Thêm nhân viên</button>
+        <a href="@Url.Action("AD_QLTK")" class="btn btn-secondary">Quay lại</a>
+    </div>
+</form>

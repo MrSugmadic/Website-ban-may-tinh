@@ -1,0 +1,150 @@
+﻿@using _08_WebsiteMuaBanMayTinh.Models
+
+<div class="menu2cap-wrapper" style="padding-top:10px;">
+    <div class="menu2cap-container">
+        <h5 class="menu-title">Danh mục</h5>
+
+        <ul class="menu2cap">
+            <li class="menu-item has-submenu">
+                <a href="javascript:void(0)" class="menu-link">
+                    Nhà sản xuất <span class="arrow">></span>
+                </a>
+                <ul class="submenu">
+                    @Html.Action("MenuNSX", "Home")
+                </ul>
+            </li>
+
+            <li class="menu-item has-submenu">
+                <a href="javascript:void(0)" class="menu-link">
+                    Loại sản phẩm <span class="arrow">></span>
+                </a>
+                <ul class="submenu">
+                    @Html.Action("MenuLSP", "Home")
+                </ul>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<style>
+    .menu2cap-wrapper {
+        position: relative;
+        z-index: 99999 !important; 
+    }
+
+    .menu2cap-container {
+        background: #ffffff;
+        border: 1px solid #e0e0e0;
+        border-radius: 6px;
+        padding: 15px;
+        width: 100%;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .menu-title {
+        font-weight: bold;
+        margin: 0 0 15px 0;
+        color: #333;
+        font-size: 16px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #007bff;
+        display: inline-block;
+    }
+
+    .menu2cap {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+        .menu2cap > li {
+            position: relative;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+            .menu2cap > li:last-child {
+                border-bottom: none;
+            }
+
+    .menu-link {
+        display: block;
+        padding: 12px 15px;
+        color: #333;
+        text-decoration: none;
+        font-size: 14.5px;
+        transition: all 0.3s;
+        position: relative;
+    }
+
+        .menu-link:hover {
+            background: #f7f9fc;
+            color: #007bff;
+        }
+
+    .arrow {
+        float: right;
+        font-size: 18px;
+        color: #999;
+        transition: transform 0.3s;
+    }
+
+    .menu-item:hover .arrow {
+        transform: translateX(4px);
+        color: #007bff;
+    }
+
+    .submenu {
+        position: absolute;
+        top: 0;
+        left: 100%; 
+        width: 230px;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        box-shadow: 4px 4px 15px rgba(0,0,0,0.12);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateX(-10px);
+        transition: all 0.35s ease;
+        z-index: 999999; 
+        padding: 10px 0;
+        margin-left: 5px;
+    }
+
+    .menu-item:hover > .submenu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(0);
+    }
+
+    .submenu li {
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+        .submenu li:last-child {
+            border-bottom: none;
+        }
+
+    .submenu a {
+        display: block;
+        padding: 10px 18px;
+        color: #333;
+        text-decoration: none;
+        font-size: 14px;
+        white-space: nowrap;
+        transition: all 0.2s;
+    }
+
+        .submenu a:hover {
+            background: #007bff;
+            color: #fff;
+            padding-left: 22px;
+        }
+
+    .menu2cap-wrapper *,
+    header, .container, .row, .carousel, .slider,
+    .banner, .owl-carousel {
+        overflow: visible !important;
+    }
+</style>
+

@@ -1,0 +1,72 @@
+﻿@model _08_WebsiteMuaBanMayTinh.Models.TAIKHOAN
+
+@{
+    ViewBag.Title = "Sửa tài khoản";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container-fluid px-4">
+    <h1 class="mt-4">Sửa tài khoản</h1>
+    <ol class="breadcrumb mb-4">
+        <li class="breadcrumb-item"><a href="@Url.Action("AD_QLTK")">Quản lý tài khoản</a></li>
+        <li class="breadcrumb-item active">Sửa tài khoản</li>
+    </ol>
+
+    <div class="card mb-4">
+        <div class="card-header">
+            <i class="fas fa-user-edit"></i> Chỉnh sửa tài khoản: <strong>@Model.EMAIL_TK</strong>
+        </div>
+        <div class="card-body">
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(m => m.MATK)
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label>Email đăng nhập</label>
+                            @Html.TextBoxFor(m => m.EMAIL_TK, new { @class = "form-control", required = "required" })
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Mật khẩu mới (để trống nếu không đổi)</label>
+                            <input type="password" name="matKhauMoi" class="form-control" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Loại tài khoản (tự động theo chức vụ)</label>
+                            <input type="text" class="form-control" value="@Model.LOAI_TAIKHOAN" disabled />
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label>Nhân viên hiện tại</label>
+                            <input type="text" class="form-control" value="@ViewBag.NhanVienHienTai" disabled />
+                        </div>
+
+                        <div class="mb-3">
+                            <label>Gán nhân viên</label>
+                            <select name="manvMoi" class="form-select">
+                                @foreach (SelectListItem item in ViewBag.DSNhanVien)
+                                {
+                                    <option value="@item.Value" @(item.Selected ? "selected" : "")>@item.Text</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Lưu thay đổi
+                    </button>
+                    <a href="@Url.Action("AD_QLTK")" class="btn btn-secondary ms-2">
+                        <i class="fas fa-arrow-left"></i> Quay lại
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,148 @@
+﻿@{
+    ViewBag.Title = Model.TENSP;
+    Layout = "~/Views/Shared/_LayoutTrangChu.cshtml";
+}
+@using _08_WebsiteMuaBanMayTinh.Models;
+@model SANPHAM
+
+<div class="container" style="margin-top: 20px;">
+    <div class="row">
+        <div class="col-md-5">
+            <img src="~/Content/HinhAnhPhongVu/@Model.DANHSACHANHs.FirstOrDefault().TENANH.Trim()" class="img-fluid border" alt="Ảnh @Model.TENSP" />
+
+            <div class="row" style="margin-top: 10px;">
+                @foreach (var anh in Model.DANHSACHANHs.Take(3))
+                {
+                    <div class="col-3">
+                        <img src="~/Content/HinhAnhPhongVu/@anh.TENANH" class="img-thumbnail" />
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="col-md-7">
+
+            <h2>@Model.TENSP</h2>
+
+            <h3 style="color: red; margin-top: 20px;">
+                @string.Format("{0:N0}", Model.DONGIA_SP) đ
+            </h3>
+
+            <hr />
+
+            @if (Model.MOTAs != null)
+            {
+                MOTA MoTa = Model.MOTAs.FirstOrDefault();
+                if (MoTa != null)
+                {
+                    <h4>Thông số kỹ thuật</h4>
+                    <table class="table table-striped">
+                        <tbody>
+                            <tr>
+                                <td><strong>CPU</strong></td>
+                                <td>@MoTa.CPU</td>
+                            </tr>
+                            <tr>
+                                <td><strong>RAM</strong></td>
+                                <td>@MoTa.RAM</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ổ cứng (ROM)</strong></td>
+                                <td>@MoTa.ROM</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Màn hình</strong></td>
+                                <td>@MoTa.MANHINH</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Card đồ họa (VGA)</strong></td>
+                                <td>@MoTa.VGA</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Khác</strong></td>
+                                <td>@MoTa.KHAC</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                }
+            }
+            else
+            {
+                <div class="alert alert-warning">
+                    Sản phẩm này hiện chưa có thông số kỹ thuật chi tiết.
+                </div>
+            }
+
+            <hr />
+            <a href="@Url.Action("ThemGioHang", "GioHang", new { iMaSP = Model.MASP })" class="btn btn-danger">
+                Thêm vào giỏ hàng
+            </a>
+        </div>
+    </div>
+</div>
+<hr style="margin-top: 40px; margin-bottom: 40px;" />
+<div class="container">
+    <h3 style="color:#3455c5; margin-bottom: 20px;">Sản phẩm cùng nhà sản xuất</h3>
+    <div class="row">
+        @foreach (var item in (List<SANPHAM>)ViewBag.SPcungNSX)
+        {
+            <div class="col-3 flex-column" style="padding-bottom:10px;">
+                <div class="card h-100">
+                    <img src="~/Content/HinhAnhPhongVu/@item.DANHSACHANHs.FirstOrDefault().TENANH.Trim()" class="card-img-top border border-dark" alt="Ảnh bìa">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title" style="color:#3455c5;">@string.Format("{0:N0}", item.DONGIA_SP) đ</h5>
+
+                        @{
+                            var tenSP = item.TENSP;
+                            if (tenSP.Length > 40)
+                            {
+                                tenSP = tenSP.Substring(0, 40) + "...";
+                            }
+                        }
+                        <p class="card-text">@tenSP</p>
+                        @Html.ActionLink(
+                            "XEM CHI TIẾT",
+                            "ChiTietSanPham", "Home",
+                            new { id = item.MASP },
+                            new { @class = "btn justify-content-sm-center border border-dark text-dark w-100 mt-auto" })
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<hr style="margin-top: 40px; margin-bottom: 40px;" />
+
+<div class="container">
+    <h3 style="color:#3455c5; margin-bottom: 20px;">Sản phẩm cùng loại</h3>
+    <div class="row">
+        @foreach (var item in (List<SANPHAM>)ViewBag.SPcungLSP)
+        {
+            <div class="col-3 flex-column" style="padding-bottom:10px;">
+                <div class="card h-100">
+                    <img src="~/Content/HinhAnhPhongVu/@item.DANHSACHANHs.FirstOrDefault().TENANH.Trim()" class="card-img-top border border-dark" alt="Ảnh bìa">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title" style="color:#3455c5;">@string.Format("{0:N0}", item.DONGIA_SP) đ</h5>
+
+                        @{
+                            var tenSP = item.TENSP;
+                            if (tenSP.Length > 40)
+                            {
+                                tenSP = tenSP.Substring(0, 40) + "...";
+                            }
+                        }
+                        <p class="card-text">@tenSP</p>
+
+                        @Html.ActionLink(
+                            "XEM CHI TIẾT",
+                            "ChiTietSanPham", "Home",
+                            new { id = item.MASP },
+                            new { @class = "btn justify-content-sm-center border border-dark text-dark w-100 mt-auto" }
+                        )
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

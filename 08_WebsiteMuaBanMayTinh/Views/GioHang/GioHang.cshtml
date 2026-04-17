@@ -1,0 +1,111 @@
+﻿@using _08_WebsiteMuaBanMayTinh.Models
+@model List<ItemGioHang>
+
+@{
+    ViewBag.Title = "Giỏ hàng của bạn";
+    Layout = "~/Views/Shared/_LayoutTrangChu.cshtml";
+}
+
+@if (TempData["ThongBao"] != null)
+{
+    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+        <i class="fas fa-exclamation-triangle me-2"></i> @TempData["ThongBao"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="fas fa-times-circle me-2"></i> @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="container mt-5 mb-5">
+    <h2 class="text-center text-primary mb-4">GIỎ HÀNG CỦA BẠN</h2>
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="text-center py-5">
+            <h4 class="text-muted mt-3">Giỏ hàng đang trống</h4>
+            <p class="text-muted">Bạn chưa thêm sản phẩm nào vào giỏ.</p>
+            <a href="@Url.Action("TrangChu", "Home")" class="btn btn-primary mt-3">
+                <i class="fas fa-shopping-bag"></i> Quay lại mua sắm ngay
+            </a>
+        </div>
+    }
+    else
+    {
+        <table class="table table-bordered table-hover align-middle shadow-sm">
+            <thead class="table-dark text-center">
+                <tr>
+                    <th>Mã SP</th>
+                    <th>Sản phẩm</th>
+                    <th>Ảnh</th>
+                    <th>Đơn giá</th>
+                    <th style="width: 160px;">Số lượng</th> 
+                    <th>Thành tiền</th>
+                    <th>Xóa</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="text-center">@item.iMaSP</td>
+                        <td>@item.sTenSP</td>
+                        <td class="text-center">
+                            <img src="~/Content/HinhAnhPhongVu/@item.sAnhBia" style="width: 80px; height: 80px; object-fit: contain;" />
+                        </td>
+                        <td class="text-end">@String.Format("{0:0,0}", item.dDonGia) đ</td>
+                        <td class="text-center">
+                            @using (Html.BeginForm("CapNhatGioHang", "GioHang", FormMethod.Post))
+                            {
+                                <input type="hidden" name="iMaSP" value="@item.iMaSP" />
+
+                                <div class="input-group justify-content-center">
+                                    <input type="number" min="1" max="10" name="txtSoLuong"
+                                           value="@item.iSoLuong" class="form-control text-center px-1" />
+
+                                    <button type="submit" class="btn btn-outline-primary" title="Lưu số lượng mới">Lưu
+                                        <i class="fas fa-sync-alt"></i>
+                                    </button>
+                                </div>
+                            }
+                        </td>
+                        <td class="text-end text-danger fw-bold">
+                            @String.Format("{0:N0}", item.dThanhTien) VNĐ
+                        </td>
+
+                        <td class="text-center">
+                            <a href="@Url.Action("XoaGioHang", "GioHang", new { iMaSP = item.iMaSP })"
+                               onclick="return confirm('Bạn có chắc muốn xóa sản phẩm này?');"
+                               class="btn btn-outline-danger btn-sm">
+                                <i class="fas fa-trash-alt"></i> Xóa
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr class="table-secondary">
+                    <td colspan="5" class="text-end fw-bold pt-3">TỔNG CỘNG:</td>
+                    <td colspan="2" class="text-end text-danger fw-bold h4 pt-2 pe-4">
+                        @String.Format("{0:N0}", ViewBag.TongTien) VNĐ
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <div class="d-flex justify-content-between mt-4">
+            <a href="@Url.Action("TrangChu", "Home")" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Tiếp tục mua hàng
+            </a>
+            <div>
+                <a href="@Url.Action("DatHang", "GioHang")" class="btn btn-success btn-lg">
+                    <i class="fas fa-money-check-alt"></i> Thanh toán ngay
+                </a>
+            </div>
+        </div>
+    }
+</div>

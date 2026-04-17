@@ -1,0 +1,40 @@
+﻿@{
+    ViewBag.Title = "TrangChu";
+    Layout = "~/Views/Shared/_LayoutTrangChu.cshtml";
+}
+@using _08_WebsiteMuaBanMayTinh.Models;
+@model List<SANPHAM>
+
+<div style="padding-bottom:10px;">
+    <img src="~/Content/HinhAnhPhongVu/chude_01.png" class="w-100" style="width:1140px; height:260px; border-radius:10px; align-items: center; padding-top:10px;" />
+</div>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        DANHSACHANH anh = item.DANHSACHANHs.FirstOrDefault();
+        <div class="col-3 flex-column" style="padding-bottom:10px;">
+            <div class="card" >
+                <img src="~/Content/HinhAnhPhongVu/@anh.TENANH.Trim()" class="card-img-top border border-dark w-100" style="height:150px;" alt="Ảnh bìa">
+                <div class="card-body">
+                    <h5 class="card-title" style="color:#3455c5;">@string.Format("{0:N0}", item.DONGIA_SP) đ</h5>
+                    @if (item.TENSP.Length > 25)
+                    {
+                        <p class="card-text">@item.TENSP.Substring(0, 25) ...</p>
+                    }
+                    else
+                    {
+                        <p class="card-text">@item.TENSP | @item.MASP</p>
+                    }
+
+                    @Html.ActionLink(
+                    "XEM CHI TIẾT",
+                    "ChiTietSanPham",
+                    "Home",
+                    new { id = item.MASP },
+                    new { @class = "btn justify-content-sm-center border border-dark text-dark w-100" })
+                </div>
+            </div>
+        </div>
+    }
+</div>

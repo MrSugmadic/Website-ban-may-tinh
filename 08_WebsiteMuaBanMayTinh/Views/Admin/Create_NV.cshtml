@@ -1,0 +1,80 @@
+﻿@model _08_WebsiteMuaBanMayTinh.Models.NHANVIEN
+
+@{
+    ViewBag.Title = "Thêm Nhân Viên Mới";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container-fluid px-4">
+    <h1 class="mt-4">Thêm Nhân Viên Mới</h1>
+    <ol class="breadcrumb mb-4">
+        <li class="breadcrumb-item"><a href="@Url.Action("TrangAdmin", "Admin")">Tổng quan</a></li>
+        <li class="breadcrumb-item"><a href="@Url.Action("AD_QLNV", "Admin")">Quản lý Nhân Viên</a></li>
+        <li class="breadcrumb-item active">Thêm mới</li>
+    </ol>
+
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header">
+            <span class="fs-5">Nhập thông tin nhân viên</span>
+        </div>
+        <div class="card-body">
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+                @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+                <div class="row mb-3">
+                    @Html.LabelFor(model => model.MACV, "Chức Vụ", new { @class = "col-sm-2 col-form-label fw-bold" })
+                    <div class="col-sm-10">
+                        @Html.DropDownList("MACV", null, "--- Chọn chức vụ ---", new { @class = "form-select" })
+                        @Html.ValidationMessageFor(model => model.MACV, "", new { @class = "text-danger small" })
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    @Html.LabelFor(model => model.TENNV, "Họ và Tên", new { @class = "col-sm-2 col-form-label fw-bold" })
+                    <div class="col-sm-10">
+                        @Html.EditorFor(model => model.TENNV, new { htmlAttributes = new { @class = "form-control", placeholder = "Nhập tên nhân viên..." } })
+                        @Html.ValidationMessageFor(model => model.TENNV, "", new { @class = "text-danger small" })
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    @Html.LabelFor(model => model.EMAIL_NV, "Email", new { @class = "col-sm-2 col-form-label fw-bold" })
+                    <div class="col-sm-10">
+                        @Html.EditorFor(model => model.EMAIL_NV, new { htmlAttributes = new { @class = "form-control", placeholder = "example@phongvu.com" } })
+                        @Html.ValidationMessageFor(model => model.EMAIL_NV, "", new { @class = "text-danger small" })
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    @Html.LabelFor(model => model.SDT_NV, "Số Điện Thoại", new { @class = "col-sm-2 col-form-label fw-bold" })
+                    <div class="col-sm-10">
+                        @Html.EditorFor(model => model.SDT_NV, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.SDT_NV, "", new { @class = "text-danger small" })
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    @Html.LabelFor(model => model.DIACHI_NV, "Địa Chỉ", new { @class = "col-sm-2 col-form-label fw-bold" })
+                    <div class="col-sm-10">
+                        @Html.TextAreaFor(model => model.DIACHI_NV, new { @class = "form-control", rows = "3" })
+                        @Html.ValidationMessageFor(model => model.DIACHI_NV, "", new { @class = "text-danger small" })
+                    </div>
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-sm-10 offset-sm-2">
+                        <button type="submit" class="btn btn-primary me-2">
+                            Thêm Nhân Viên
+                        </button>
+                        <a href="@Url.Action("AD_QLNV", "Admin")" class="btn btn-secondary">
+                            Quay lại
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

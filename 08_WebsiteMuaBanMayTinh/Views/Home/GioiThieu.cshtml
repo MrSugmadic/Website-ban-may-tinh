@@ -1,0 +1,220 @@
+﻿@{
+    ViewData["Title"] = "Giới thiệu Phong Vũ";
+    Layout = "~/Views/Shared/_LayoutTrangChu.cshtml";
+
+    var storeName = "Phong Vũ Computer";
+    var slogan = "Chất lượng - Uy tín - Tận tâm";
+    var description = "Hệ thống bán lẻ máy tính, linh kiện và thiết bị công nghệ hàng đầu Việt Nam. Chúng tôi cam kết mang đến những sản phẩm chính hãng với trải nghiệm dịch vụ tốt nhất cho khách hàng.";
+
+    var stats = new[] {
+        new { Number = "25+", Label = "Năm Hoạt Động" },
+        new { Number = "100%", Label = "Hàng Chính Hãng" },
+        new { Number = "24/7", Label = "Hỗ Trợ Kỹ Thuật" }
+    };
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+    :root {
+        --pv-blue: #1435c3;
+        --pv-blue-hover: #0d2590;
+        --text-main: #1f2937;
+        --text-secondary: #6b7280;
+        --bg-light: #f3f4f6;
+        --white: #ffffff;
+    }
+
+    .about-section {
+        background-color: var(--bg-light);
+        font-family: 'Inter', sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 20px;
+        min-height: 80vh;
+    }
+
+    .clean-card {
+        display: flex;
+        flex-wrap: wrap;
+        width: 100%;
+        max-width: 1000px;
+        background-color: var(--white);
+        border-radius: 12px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        overflow: hidden;
+        border: 1px solid #e5e7eb;
+    }
+
+    .card-image-col {
+        flex: 1;
+        min-width: 350px;
+        background-color: #ffffff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px;
+    }
+
+    .logo-wrapper {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+    }
+
+        .logo-wrapper img {
+            width: auto;
+            max-width: 80%;
+            max-height: 300px;
+            height: auto;
+            object-fit: contain;
+        }
+
+    .card-content-col {
+        flex: 1.4;
+        padding: 50px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background-color: #ffffff;
+    }
+
+    .top-badge {
+        display: inline-block;
+        background-color: #ebf5ff;
+        color: var(--pv-blue);
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 4px;
+        margin-bottom: 16px;
+        width: fit-content;
+    }
+
+    .main-heading {
+        font-size: 32px;
+        font-weight: 700;
+        color: var(--text-main);
+        margin: 0 0 8px 0;
+        line-height: 1.2;
+    }
+
+    .sub-slogan {
+        font-size: 18px;
+        font-weight: 500;
+        color: var(--pv-blue);
+        margin-bottom: 24px;
+    }
+
+    .description-text {
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--text-secondary);
+        margin-bottom: 32px;
+    }
+
+    .stats-row {
+        display: flex;
+        gap: 40px;
+        margin-bottom: 40px;
+        border-top: 1px solid #e5e7eb;
+        padding-top: 24px;
+    }
+
+    .stat-box h4 {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--text-main);
+        margin: 0;
+    }
+
+    .stat-box p {
+        font-size: 13px;
+        color: var(--text-secondary);
+        margin: 4px 0 0 0;
+        font-weight: 500;
+    }
+
+    .actions-row {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .btn-primary {
+        background-color: var(--pv-blue);
+        color: var(--white);
+        padding: 12px 28px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+        transition: background-color 0.2s;
+    }
+
+        .btn-primary:hover {
+            background-color: var(--pv-blue-hover);
+            color: var(--white);
+        }
+
+    .social-list {
+        display: flex;
+        gap: 16px;
+    }
+
+        .social-list a {
+            color: var(--text-secondary);
+            font-size: 20px;
+            transition: color 0.2s;
+        }
+
+            .social-list a:hover {
+                color: var(--pv-blue);
+            }
+</style>
+
+<div class="about-section">
+    <div class="clean-card">
+        <div class="card-image-col">
+            <div class="logo-wrapper">
+                <img src="~/Content/HinhAnhPhongVu/logo_PhongVu.png" alt="Phong Vũ Logo">
+            </div>
+        </div>
+
+        <div class="card-content-col">
+            <span class="top-badge">VỀ CHÚNG TÔI</span>
+            <h1 class="main-heading">@storeName</h1>
+            <div class="sub-slogan">@slogan</div>
+
+            <p class="description-text">
+                @description
+            </p>
+
+            <div class="stats-row">
+                @foreach (var item in stats)
+                {
+                    <div class="stat-box">
+                        <h4>@item.Number</h4>
+                        <p>@item.Label</p>
+                    </div>
+                }
+            </div>
+
+            <div class="actions-row">
+                <a href="@Url.Action("TrangChu", "Home")" class="btn-primary">
+                    Xem Sản Phẩm
+                </a>
+
+                <div class="social-list">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fas fa-store"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

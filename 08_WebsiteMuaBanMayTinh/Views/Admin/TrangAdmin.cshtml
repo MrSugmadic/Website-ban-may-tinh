@@ -1,0 +1,108 @@
+﻿@{
+    ViewBag.Title = "Thống kê tháng " + ViewBag.Thang + "/" + ViewBag.Nam;
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+@using _08_WebsiteMuaBanMayTinh.Models;
+
+<div class="container-fluid px-4">
+    <h1 class="mt-4">Tổng Quan Hệ Thống</h1>
+    <ol class="breadcrumb mb-4">
+        <li class="breadcrumb-item active">Số liệu kinh doanh</li>
+    </ol>
+
+    <div class="row">
+        <div class="col-xl-3 col-md-6">
+            <div class="card bg-primary text-white mb-4">
+                <div class="card-body">
+                    <div>Doanh Thu</div>
+                    <div class="h3">@String.Format("{0:N0}", ViewBag.TongDoanhThu) đ</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card bg-warning text-white mb-4">
+                <div class="card-body">
+                    <div>Sản Phẩm Đã Bán</div>
+                    <div class="h3">@ViewBag.SoSanPhamBanRa</div>
+                </div>
+                <div class="card-footer d-flex align-items-center justify-content-between">
+                    <a class="small text-white stretched-link" href="/Admin/ThongKeSanPham">Chi tiết</a>
+                    <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card bg-success text-white mb-4">
+                <div class="card-body">
+                    <div>Đơn Hàng</div>
+                    <div class="h3">@ViewBag.SoDonHang</div>
+                </div>
+                <div class="card-footer d-flex align-items-center justify-content-between">
+                    <a class="small text-white stretched-link" href="/Admin/QL_DonHang">Chi tiết</a>
+                    <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6">
+            <div class="card bg-danger text-white mb-4">
+                <div class="card-body">
+                    <div>Khách Hàng</div>
+                    <div class="h3">@ViewBag.SoKhachHang</div>
+                </div>
+                <div class="card-footer d-flex align-items-center justify-content-between">
+                    <a class="small text-white stretched-link" href="/Admin/AD_QLKH">Quản lý khách</a>
+                    <div class="small text-white"><i class="fas fa-angle-right"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-6">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <i class="fas fa-table me-1"></i>
+                    Đơn hàng gần đây
+                </div>
+                <div class="card-body">
+                    <table class="table table-striped table-bordered table-sm">
+                        <thead>
+                            <tr>
+                                <th>Mã ĐH</th>
+                                <th>Khách hàng</th>
+                                <th>Ngày lập</th>
+                                <th>Tổng tiền</th>
+                                <th>Trạng thái</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in ViewBag.DonHangMoi)
+                            {
+                                <tr>
+                                    <td>@item.MAHD</td>
+                                    <td>
+                                        @(item.KHACHHANG != null ? item.KHACHHANG.TENKH : "Khách vãng lai")
+                                    </td>
+                                    <td>@String.Format("{0:dd/MM/yyyy}", item.NGAYLAP)</td>
+                                    <td class="text-end">@String.Format("{0:N0}", item.TONGTIEN_HD)</td>
+                                    <td>
+                                        @if (item.TRANGTHAITT == "Đã thanh toán")
+                                        {
+                                            <span class="badge bg-success">@item.TRANGTHAITT</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-warning text-dark">@item.TRANGTHAITT</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+

@@ -1,0 +1,60 @@
+﻿
+@{
+    ViewBag.Title = "DangKy";
+    Layout = "~/Views/Shared/_LayoutTrangChu.cshtml";
+}
+@using _08_WebsiteMuaBanMayTinh.Models;
+@model DangKy
+@using (Html.BeginForm("XuLyDangKy", "TaiKhoan", FormMethod.Post, new { role = "form" }))
+{
+    @Html.AntiForgeryToken()
+
+    <section class="vh-100">
+        <div class="container py-5 h-100">
+            <div class="row d-flex justify-content-center align-items-center h-100">
+                <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+                    <div class="card bg-dark text-white" style="border-radius: 1rem;">
+                        <div class="card-body p-5 text-center">
+
+                            <h3 class="mb-5">Đăng Ký Tài Khoản</h3>
+
+                            <div data-mdb-input-init class="form-outline mb-4">
+
+                                @Html.TextBoxFor(m => m.Email, new { @class = "form-control form-control-lg", @id = "typeEmailX-2" })
+                                <label class="form-label" for="typeEmailX-2">Email</label>
+                                @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div data-mdb-input-init class="form-outline mb-4">
+                                @Html.PasswordFor(m => m.Password, new { @class = "form-control form-control-lg", @id = "typePasswordX-2" })
+                                <label class="form-label" for="typePasswordX-2">Mật Khẩu</label>
+                                @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div data-mdb-input-init class="form-outline mb-4">
+                                @Html.PasswordFor(m => m.ConfirmPassword, new { @class = "form-control form-control-lg", @id = "registerRepeatPassword" })
+                                <label class="form-label" for="registerRepeatPassword">Nhập lại mật khẩu</label>
+                                @Html.ValidationMessageFor(m => m.ConfirmPassword, "", new { @class = "text-danger" })
+                            </div>
+
+                            <button data-mdb-button-init data-mdb-ripple-init class="btn btn-primary btn-lg btn-block" type="submit">Đăng ký</button>
+
+                            <hr class="my-4">
+
+                            <a data-mdb-button-init data-mdb-ripple-init class="btn btn-lg btn-block btn-primary" style="background-color: #dd4b39;"
+                               href="@Url.Action("DangKyBangGoogle", "TaiKhoan")">
+                                <i class="fab fa-google me-2"></i> Đăng ký với google
+                            </a>
+                            <a data-mdb-button-init data-mdb-ripple-init class="btn btn-lg btn-block btn-primary mb-2" style="background-color: #3b5998;"
+                               href="@Url.Action("DangKyBangFacebook", "TaiKhoan")">
+                                <i class="fab fa-facebook-f me-2"></i> Đăng ký với facebook
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+

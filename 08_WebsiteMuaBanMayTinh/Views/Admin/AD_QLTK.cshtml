@@ -1,0 +1,107 @@
+﻿@model IEnumerable<_08_WebsiteMuaBanMayTinh.Models.TAIKHOAN>
+@{
+    ViewBag.Title = "Quản lý Tài khoản";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container-fluid px-4">
+    <h1 class="mt-4">Quản lý Tài khoản</h1>
+    <ol class="breadcrumb mb-4">
+        <li class="breadcrumb-item"><a href="/Admin/TrangAdmin">Tổng quan</a></li>
+        <li class="breadcrumb-item active">Quản lý Tài khoản</li>
+    </ol>
+
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span class="fw-bold">
+                Danh sách tài khoản
+            </span>
+            <a href="@Url.Action("AD_ThemTaiKhoanNhanVien")" class="btn btn-success btn-sm">
+                Thêm tài khoản NV
+            </a>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-striped table-hover align-middle">
+                    <thead class="table-dark text-center">
+                        <tr>
+                            <th>Tài khoản (ID)</th>
+                            <th>Mã NV</th>
+                            <th>Mã KH</th>
+                            <th>Email</th>
+                            <th>Phân quyền</th>
+                            <th style="min-width: 250px;">Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="fw-bold text-primary">@item.MATK</td>
+                                <td class="text-center">@(item.MANV ?? "-")</td>
+                                <td class="text-center">@(item.MAKH ?? "-")</td>
+                                <td>@item.EMAIL_TK</td>
+                                <td class="text-center">
+                                    @if (item.LOAI_TAIKHOAN == "Admin")
+                                    {
+                                        <span class="badge bg-danger">Quản trị</span>
+                                    }
+                                    else if (item.LOAI_TAIKHOAN == "NhanVien")
+                                    {
+                                        <span class="badge bg-primary">Nhân viên</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success">Khách hàng</span>
+                                    }
+                                </td>
+                                <td class="text-center">
+                                    <div class="d-flex justify-content-center align-items-center gap-1">
+
+                                        <form action="@Url.Action("AD_DoiLoaiTaiKhoan", "Admin")" method="post" class="d-flex">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <input type="hidden" name="matk" value="@item.MATK" />
+
+                                            <div class="input-group input-group-sm">
+                                                <select name="loaiMoi" class="form-select" style="width: 110px;">
+                                                    <option value="KhachHang" @(item.LOAI_TAIKHOAN == "KhachHang" ? "selected" : "")>Khách</option>
+                                                    <option value="NhanVien" @(item.LOAI_TAIKHOAN == "NhanVien" ? "selected" : "")>NV</option>
+                                                    <option value="Admin" @(item.LOAI_TAIKHOAN == "Admin" ? "selected" : "")>Admin</option>
+                                                </select>
+
+                                                <button type="submit" class="btn btn-warning text-dark fw-bold">
+                                                    Lưu
+                                                </button>
+                                            </div>
+                                        </form>
+
+                                        <a href="@Url.Action("SuaTaiKhoan", new { matk = item.MATK })"
+                                           class="btn btn-primary btn-sm ms-1" title="Sửa tài khoản">
+                                            Sửa
+                                        </a>
+
+                                        @if (item.MATK != Convert.ToString(Session["UserID"]))
+                                        {
+                                            <a href="@Url.Action("AD_XoaTaiKhoan", new { matk = item.MATK })"
+                                               class="btn btn-danger btn-sm ms-1"
+                                               title="Xóa tài khoản"
+                                               onclick="return confirm('Bạn có chắc chắn muốn xóa tài khoản này? Hanh động này không thể hoàn tác.');">
+                                                Xóa
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary ms-1">Tôi</span>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

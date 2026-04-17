@@ -1,0 +1,60 @@
+﻿@model IEnumerable<_08_WebsiteMuaBanMayTinh.Models.KHACHHANG>
+
+@{
+    ViewBag.Title = "Quản lý Khách hàng";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="container-fluid px-4">
+    <h1 class="mt-4">Quản lý Khách hàng</h1>
+    <ol class="breadcrumb mb-4">
+        <li class="breadcrumb-item"><a href="/Admin/TrangAdmin">Tổng quan</a></li>
+        <li class="breadcrumb-item active">Danh sách Khách hàng</li>
+    </ol>
+
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span class="fw-bold">
+                Danh sách Khách hàng
+            </span>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover table-striped align-middle">
+                    <thead class="table-dark text-center">
+                        <tr>
+                            <th>ID</th>
+                            <th>Tên khách hàng</th>
+                            <th>Email</th>
+                            <th>Số điện thoại</th>
+                            <th>Địa chỉ</th>
+                            <th style="width: 180px;">Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="text-center">@item.MAKH</td>
+                                <td class="fw-bold">@item.TENKH</td>
+                                <td>@item.EMAIL_KH</td>
+                                <td class="text-center">@item.SDT_KH</td>
+                                <td>@item.DIACHI_KH</td>
+                                <td class="text-center">
+                                    <div class="btn-group" role="group">
+                                        <a href="#" class="btn btn-info btn-sm text-white">
+                                            Chi tiết
+                                        </a>
+                                        <a href="#" class="btn btn-danger btn-sm ms-1">
+                                            Khóa
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,10 @@
+﻿@using _08_WebsiteMuaBanMayTinh.Models;
+@model List<LOAISANPHAM>
+
+@foreach (LOAISANPHAM lsp in Model)
+{
+    <li class="nav-item bg-white">
+        <a class="nav-link" style="color:#000000;" title="@lsp.TENLOAI"href="/Home/HTtheoLSP/?id=@lsp.MALOAI">@lsp.TENLOAI</a>
+    </li>
+}
+
